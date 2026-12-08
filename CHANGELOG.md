@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Oynanış geliştirmeleri (denge, puanlama ve bulmaca/gün üretimi değişmedi)
+
+- **Kişisel rekorlar:** gün sonu kartında o gün numarası için en iyi kazancın, en yüksek kombon ve en çok kusursuz kahve sayın gösterilir; önceki bir değer geçilirse "Yeni!" rozeti çıkar. Defter'e toplam istatistikler (biten vardiya, servis edilen müşteri, rekorlar) eklendi. Kayıt anahtarı: `arena.cay.stats`; Günlük Meydan Okuma ve test çalıştırmaları bu kayda dokunmaz.
+- **Tam zamanında ipuçları:** kirli bardak, kusursuz kahve fırsatı, martı ve vapur akını ilk kez ortaya çıktığında kısa bir ipucu bir kez gösterilir. Kayıt anahtarı: `arena.cay.tips`. TR/EN metinler eklendi; Yenilikler penceresi güncellendi.
+
 ## v2.2 · Aralık 2026
 
 Hata düzeltmeleri

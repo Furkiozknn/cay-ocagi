@@ -1819,6 +1819,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: linear-gradient(180deg, #1e5a32 0%, #123d21 100%);
   border-color: #68d391;
 }
+.toast.tip {
+  white-space: normal;
+  text-align: center;
+  max-width: min(92vw, 520px);
+  animation-duration: 6s;
+}
+html[data-arena-reduced-motion] .toast.tip {
+  animation: none;
+}
 @keyframes tin {
   0% { opacity: 0; transform: translateY(-8px); }
   8% { opacity: 1; transform: none; }
@@ -2949,8 +2958,8 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { } }
 };
 /* settings (arena.cay.settings), migrated once from the old cay_prefs / cay_best keys */
-const KEY = { settings: 'arena.cay.settings', save: 'arena.cay.save', best: 'arena.cay.best', book: 'arena.cay.book' };
-const VERSION = { n: '2.2', tr: 'Aralık 2026', en: 'December 2026' };   // shown on the title screen; the news panel lists what changed
+const KEY = { settings: 'arena.cay.settings', save: 'arena.cay.save', best: 'arena.cay.best', book: 'arena.cay.book', stats: 'arena.cay.stats', tips: 'arena.cay.tips' };
+const VERSION = { n: '2.3', tr: 'Aralık 2026', en: 'December 2026' };   // shown on the title screen; the news panel lists what changed
 const SET = (() => {
   let s = store.get(KEY.settings, null);
   if (!s) {
@@ -3115,6 +3124,14 @@ const TXT = {
     n1h: 'Kayıt ve oynanış düzeltmeleri', n1: 'Dükkândaki alımlar anında kaydedilir, 7. gün zafer ekranı korunur, Defter en iyi 5 vardiyanı kaybetmez ve sağ tık sırayı güvenle temizler.',
     n2h: 'Dokunmatik ve erişilebilirlik', n2: 'Dokunmatik ekranda tepsi × düğmesi her zaman görünür, dar ekranlarda düğmeler ≥44 px oldu ve sayfa yakınlaştırması açıldı.',
     n3h: 'Ses ve görsel netlik', n3: 'M/X tuşları, ses düğmesi ve ana ses sürgüsü senkronize; bayat çay, son 1 sn kahve ve acil masalar renkten bağımsız işaretler taşır.',
+    n5h: 'Kişisel rekorlar', n5: 'Gün sonunda o günün en iyi kazancın, en yüksek kombon ve kusursuz kahve rekorun görünür; Defter toplam istatistikleri tutar.',
+    n6h: 'Tam zamanında ipuçları', n6: 'Kirli bardak, kusursuz kahve, martı ve vapur akını ilk kez geldiğinde kısa bir ipucu çıkar (bir kez).',
+    statH: 'Kişisel rekorlar', statDay: 'Bu günün en iyisi', statCombo: 'En yüksek kombo', statPerf: 'Kusursuz kahve (gün)', statNew: 'Yeni!',
+    bookStats: 'İstatistikler', statDays: 'Biten vardiya', statServed: 'Servis edilen müşteri',
+    tip_dirty: 'Kirli bardaklar masada kalır: masaya tıkla, topla, sonra lavaboya (5) götür.',
+    tip_perfect: 'Kahve hazır olunca ilk 1 saniyede alırsan kusursuz olur: ekstra bahşiş!',
+    tip_gull: 'Martı simidini kapacak: üzerine tıkla ya da dokun, kovalansın.',
+    tip_ferry: 'Vapur akını geliyor! Tepsini şimdiden doldur.',
     n4h: 'Performans ve kararlılık', n4: 'Duraklatmada ve gizli sekmede GPU yükü azaltıldı, 3D model geçişlerinde bellek temizliği eklendi ve günlük mod metinleri güncellendi.',
     a_first: 'İlk demlik', a_first_d: 'İlk günü hedefe ulaşarak bitir', a_star3: 'Üç yıldız', a_star3_d: 'Bir günü üç yıldızla bitir', a_rush: 'Vapur saati', a_rush_d: 'Vapur kalabalığı gelen bir günü hedefle bitir',
     a_gull: 'Martıya geçit yok', a_gull_d: 'Bir günde 2 martıyı kov', a_perf: 'Kıvamında', a_perf_d: 'Bir günde 3 kusursuz kahve pişir', a_calm: 'Sakin vardiya', a_calm_d: 'Hiç müşteri kızdırmadan bir günü bitir',
@@ -3183,6 +3200,14 @@ const TXT = {
     n1h: 'Save & gameplay fixes', n1: 'Shop purchases save immediately, the day-7 victory screen is preserved on Continue, the Logbook keeps your best 5 shifts, and right-click cleanly clears the queue.',
     n2h: 'Touch & accessibility', n2: 'The tray × button stays visible on touch screens to prevent accidental drops, narrow-phone targets stay ≥44 px, and page zoom is unlocked.',
     n3h: 'Audio & visual clarity', n3: 'M/X hotkeys, mute button and master volume stay in sync; stale tea, final-second coffee and urgent tables add colour-independent cues.',
+    n5h: 'Personal bests', n5: "At the end of a day you see your best earnings for that day, your highest combo and your perfect-coffee record; the Logbook keeps lifetime stats.",
+    n6h: 'Just-in-time tips', n6: 'A short tip appears the first time a dirty glass, a perfect coffee, a gull or the ferry rush shows up (once only).',
+    statH: 'Personal bests', statDay: "This day's best", statCombo: 'Best combo', statPerf: 'Perfect coffees (day)', statNew: 'New!',
+    bookStats: 'Statistics', statDays: 'Shifts finished', statServed: 'Customers served',
+    tip_dirty: 'Dirty glasses stay on the table: click the table to collect them, then take them to the sink (5).',
+    tip_perfect: 'Grab the coffee in the first second after it is ready for a perfect one: extra tip!',
+    tip_gull: 'The gull is about to grab a simit: click or tap it to shoo it away.',
+    tip_ferry: 'Ferry rush incoming! Fill your tray now.',
     n4h: 'Performance & stability', n4: 'Reduced GPU work while paused or hidden, freed temporary 3D geometries/materials on asset swap, and updated Daily mode messages.',
     a_first: 'First pot', a_first_d: 'Finish day 1 with the coin target met', a_star3: 'Three stars', a_star3_d: 'Finish a day with three stars', a_rush: 'Ferry hour', a_rush_d: 'Meet the target on a day with a ferry rush',
     a_gull: 'No gulls allowed', a_gull_d: 'Shoo 2 gulls in one day', a_perf: 'Just right', a_perf_d: 'Brew 3 perfect coffees in one day', a_calm: 'Calm shift', a_calm_d: 'Finish a day without angering a customer',
@@ -3427,7 +3452,7 @@ function resetWorldForDay() {
   G.apprentice = G.up.apprentice ? { x: -4.3, z: 5.9, face: 0, path: [], state: 'idle', t: 0, tb: null, moving: false } : null;
   G.clock = 0; G.dayCoins = 0; G.dayTips = 0; G.happy = 0; G.angry = 0; G.served = 0; G.missed = 0;
   G.spawnT = 2.2; G.spawnCount = 0; G.walkby = 0; G.lastCall = false;
-  G.rushQ = []; G.rushSoon = false; G.rushDay = 0; G.refill = { asked: 0, done: 0, missed: 0 }; G.combo = 0; G.perfects = 0; G.gull = { landed: 0, shooed: 0, stolen: 0 };
+  G.rushQ = []; G.rushSoon = false; G.rushDay = 0; G.refill = { asked: 0, done: 0, missed: 0 }; G.combo = 0; G.comboMax = 0; G.dayStat = null; G.perfects = 0; G.gull = { landed: 0, shooed: 0, stolen: 0 };
   G.regDay = { seen: [], log: [] };
   thief.state = 'none'; thief.tb = -1; thief.next = 1e9;
 }
@@ -3496,6 +3521,7 @@ function endDay() {
   if (rec.passed) { G.state = 'summary'; sfxFanfare(); } else { G.state = 'gameover'; sfxLose(); }
   if (DAILY && rec.passed) DAILY.rec = DAILY.d.complete(rec.coins);
   bookDay(rec);
+  dayStats(rec);
   if (window.Arena && rec.passed) {
     Arena.award('cay-ocagi:first-day', t('awFirst'));
     if (stars >= 3) Arena.award('cay-ocagi:three-stars', t('awThree'));
@@ -3511,6 +3537,31 @@ function endDay() {
   Object.assign(G.waiter, { cur: null, state: 'idle', path: [], moving: false });
   uiScreen(); checkStop();
   if (window.Arena && Arena.complete) Arena.complete({ mount: $('.card', scrEl) });   // arena-kit v1.1: cay-ocagi/complete + one-tap 👍/👎 (nothing on ?auto)
+}
+/* personal bests (arena.cay.stats = { day: {<day>: best coins}, combo, perf, tot: {days, served, coins} }): kept per day number
+   because the coin target grows with the day. A record is only flagged when an earlier value existed. Pure bookkeeping at the
+   end of a day: nothing here touches the simulation, and test runs / the daily challenge neither read nor write it. */
+function dayStats(rec) {
+  G.dayStat = null;
+  if (FLAG.nosave || DAILY) return;
+  const raw = store.get(KEY.stats, null);
+  const st = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const days = st.day && typeof st.day === 'object' && !Array.isArray(st.day) ? { ...st.day } : {};
+  const t0 = st.tot && typeof st.tot === 'object' && !Array.isArray(st.tot) ? st.tot : {};
+  const num = v => (typeof v === 'number' && Number.isFinite(v) && v > 0) ? v : 0;
+  const dk = String(Math.min(G.day, 40)), cm = G.comboMax | 0;
+  const prevDay = num(days[dk]), prevCombo = num(st.combo), prevPerf = num(st.perf);
+  G.dayStat = { best: Math.max(prevDay, rec.coins), coinsNew: prevDay > 0 && rec.coins > prevDay, combo: Math.max(prevCombo, cm), comboNew: prevCombo > 0 && cm > prevCombo,
+    perf: Math.max(prevPerf, rec.perfects), perfNew: prevPerf > 0 && rec.perfects > prevPerf };
+  days[dk] = G.dayStat.best;
+  store.set(KEY.stats, { day: days, combo: G.dayStat.combo, perf: G.dayStat.perf, tot: { days: num(t0.days) + 1, served: num(t0.served) + rec.served, coins: num(t0.coins) + rec.coins } });
+}
+/* the lines under the day result: this day's best, the best refill combo and the best perfect-coffee count */
+function dayStatHTML() {
+  const s = G.dayStat; if (!s) return '';
+  const nw = f => f ? ` <b class="rec" style="margin:0 0 0 6px;padding:0 8px;font-size:12px">${t('statNew')}</b>` : '';
+  return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('statH')}</p>
+    ${rowk(t('statDay'), coinHTML(s.best) + nw(s.coinsNew))}${rowk(t('statCombo'), '×' + s.combo + nw(s.comboNew))}${rowk(t('statPerf'), s.perf + nw(s.perfNew))}`;
 }
 /* saved run (arena.cay.save): written at the start of each day and at each shop visit; Continue resumes there */
 function saveGame(resume, over = {}) {
@@ -3675,6 +3726,7 @@ function finishLeave(p, angry) {
   const tb = G.tables[p.tb];
   p.state = 'leave'; tb.party = null;
   tb.dirty = tb.slots.length > 0;
+  if (tb.dirty && !G.apprentice) tipOnce('dirty');
   if (!tb.dirty) tb.slots = [];
   tb.slots.forEach(s => s.dirty = true);
   for (const pe of p.persons) {
@@ -3702,7 +3754,7 @@ function startTavla(p) {
 }
 function refillDone(p, stale) {
   const tb = G.tables[p.tb];
-  G.combo = Math.min(TAVLA.combo, G.combo + 1); G.refill.done++;
+  G.combo = Math.min(TAVLA.combo, G.combo + 1); G.refill.done++; G.comboMax = Math.max(G.comboMax | 0, G.combo);
   const tip = Math.round((TAVLA.tip + G.combo - 1) * (stale ? STALE_TIP : 1));
   addCoins(PRICE.tea + tip, tb.x, tb.z, tip);
   if (G.combo >= 2) floatText(tb.x, 3.1, tb.z, `${t('combo')} ×${G.combo}`);
@@ -3769,7 +3821,7 @@ function stationsUpdate(dt) {
   const o = S.oven;
   if (o.st === 'baking') { o.t += dt; if (o.t >= ovenTime()) { o.st = 'ready'; o.t = 0; o.n = OVEN_N; sfxPing(); toast(t('toastSimitReady'), 'good'); } }
   S.pots.forEach(p => {
-    if (p.st === 'cook') { p.t += dt; if (p.t >= COOK_T) { p.st = 'ready'; p.t = 0; sfxPing(); toast(t('toastCoffeeReady'), 'good'); } }
+    if (p.st === 'cook') { p.t += dt; if (p.t >= COOK_T) { p.st = 'ready'; p.t = 0; sfxPing(); toast(t('toastCoffeeReady'), 'good'); tipOnce('perfect'); } }
     else if (p.st === 'ready') { p.t += dt; if (p.t >= COOK_WIN) { p.st = 'spilled'; p.t = 0; sfxHiss(); toast(t('toastSpill'), 'bad'); const q = FIT.pots[S.pots.indexOf(p)]; burst('steam', q[0], q[1] + FIT.potSteamDY, q[2], 10); } }
   });
 }
@@ -3925,7 +3977,7 @@ function apprenticeUpdate(dt) {
    brings the same number of customers, just in waves. */
 function rushWarn() {
   if (G.day < RUSH.fromDay || G.clock > G.dayLen - RUSH.endCut - RUSH.warn) return;
-  G.rushSoon = true; banner(t('ferryWarn'), RUSH.warn * 1000 / G.speed, 'ferry');
+  G.rushSoon = true; banner(t('ferryWarn'), RUSH.warn * 1000 / G.speed, 'ferry'); tipOnce('ferry');
 }
 function rushStart() {
   G.rushSoon = false;
@@ -4932,7 +4984,7 @@ function gullUpdate(dt) {
   if (g.state === 'none') {
     if (G.day >= GULL.fromDay && G.clock >= g.next && G.clock < G.dayLen - GULL.quiet) {
       g.state = 'perch'; g.t = rr(GULL.perch[0], GULL.perch[1]); g.wait = 0; g.tb = -1; g.x = rr(-1.5, 4.5); g.y = 1.55; g.z = -9.35; g.face = Math.PI * .5;
-      G.gull.landed++; G.gullEvents.push({ day: G.day, at: Math.round(G.clock), ev: 'landed' }); sfxGull(); toast(t('gullLand'), 'bad');
+      G.gull.landed++; G.gullEvents.push({ day: G.day, at: Math.round(G.clock), ev: 'landed' }); sfxGull(); toast(t('gullLand'), 'bad'); tipOnce('gull');
     }
   } else if (g.state === 'perch') {
     g.t -= dt;
@@ -5259,6 +5311,11 @@ function bookDay(rec) {   // called once per finished day: unlocks achievements 
   }
   if (!FLAG.nosave) store.set(KEY.book, BOOK);
 }
+function bookStatsHTML() {
+  if (FLAG.nosave) return '';
+  const s = store.get(KEY.stats, null); if (!s || typeof s !== 'object' || !s.tot || typeof s.tot !== 'object' || !(Number.isFinite(s.tot.days) && s.tot.days > 0)) return '';
+  return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('bookStats')}</p>${rowk(t('statDays'), s.tot.days | 0)}${rowk(t('statServed'), s.tot.served | 0)}${rowk(t('statCombo'), '×' + (s.combo | 0))}${rowk(t('statPerf'), s.perf | 0)}`;
+}
 function bookHTML() {
   const top = BOOK.runs.filter(r => r.day > 0).slice().sort((a, b) => b.day - a.day || b.total - a.total).slice(0, 5), got = ACH.filter(a => BOOK.ach[a.id]).length;
   const loc = G.lang === 'en' ? 'en-GB' : 'tr-TR';
@@ -5266,12 +5323,13 @@ function bookHTML() {
   const ach = ACH.map(a => { const on = !!BOOK.ach[a.id]; return `<div class="regrow ${on ? '' : 'lock'}"><span class="pt">${on ? ICON.star : '?'}</span><div class="tx"><b>${on ? t('a_' + a.id) : t('locked')}</b><small>${t('a_' + a.id + '_d')}</small></div></div>`; }).join('');
   return `<div class="card glass" style="width:min(520px,100%)"><h2>${t('book')}</h2><p style="font-size:13px">${t('bookSub')}</p>
     <p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('bookTop')}</p><div class="reglist">${runs}</div>
+    ${bookStatsHTML()}
     <p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('bookAch', got, ACH.length)}</p><div class="reglist">${ach}</div>
     <button class="btn" data-a="back">${t('back')}</button></div>`;
 }
 function newsHTML() {
   return `<div class="card glass" style="width:min(480px,100%)"><h2>${t('newsH', VERSION.n)}</h2><p style="font-size:13px">${VERSION[G.lang === 'en' ? 'en' : 'tr']}</p>
-    <div class="reglist">${[1, 2, 3, 4].map(i => `<div class="regrow"><div class="tx"><b>${t('n' + i + 'h')}</b><small>${t('n' + i)}</small></div></div>`).join('')}</div>
+    <div class="reglist">${[5, 6, 1, 2].map(i => `<div class="regrow"><div class="tx"><b>${t('n' + i + 'h')}</b><small>${t('n' + i)}</small></div></div>`).join('')}</div>
     <button class="btn" data-a="back">${t('back')}</button></div>`;
 }
 function achChips() { return (G.newAch || []).map(id => `<p style="margin:4px 0;font-weight:900;color:var(--amber)">${t('achNew')}: ${t('a_' + id)}</p>`).join(''); }
@@ -5705,6 +5763,20 @@ function toast(msg, kind = '') {
   const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = msg; toastsEl.appendChild(d);
   d._tm = setTimeout(() => d.remove(), 2400); return false;
 }
+/* first-time tips (arena.cay.tips): each tip is shown once, at the moment it matters, and stays up longer than a normal toast.
+   Never in test runs, the daily challenge or a fast-forwarded simulation; the text-only toast needs no motion/sound setting. */
+const _tipsSeen = {};
+function tipOnce(id) {
+  if (FLAG.nosave || FLAG.auto || FLAG.bench || DAILY || G.simming || G.state !== 'play') return;
+  if (_tipsSeen[id]) return;
+  const raw = store.get(KEY.tips, null);
+  const seen = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  if (seen[id]) { _tipsSeen[id] = 1; return; }
+  _tipsSeen[id] = 1; seen[id] = 1; store.set(KEY.tips, seen);
+  const msg = t('tip_' + id); toast(msg, 'good tip');
+  const d = Array.from(toastsEl.querySelectorAll('.toast')).find(e => e.textContent === msg);
+  if (d) { clearTimeout(d._tm); d._tm = setTimeout(() => d.remove(), 6000); }
+}
 // one banner at a time above the toasts (day card, ferry warning)
 let _bannerTm = 0;
 function banner(html, ms = 3000, cls = '') {
@@ -5825,7 +5897,7 @@ function uiScreen(force) {
   } else if (st === 'summary') {
     const r = G.lastResult;
     h = `<div class="card glass"><h2>${t('dayDone')}</h2><div class="sumrow">${kitHTML()}${starsHTML(r.stars, true)}</div><p style="font-weight:900;color:var(--amber)">${[, t('stars1'), t('stars2'), t('stars3')][r.stars]}</p>${recHTML()}${achChips()}
-      ${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('tips'), coinHTML(r.tips))}${rowk(t('happyC'), r.happy)}${rowk(t('angryC'), r.angry)}
+      ${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('tips'), coinHTML(r.tips))}${rowk(t('happyC'), r.happy)}${rowk(t('angryC'), r.angry)}${dayStatHTML()}
       ${DAILY && DAILY.rec ? `<p style="font-weight:800">${t('daily')} · ${t('dailyLine', DAILY.rec.streak, DAILY.rec.best)}</p>` : ''}
       ${regTodayHTML(r.regulars)}${rankHTML()}${factHTML(G.day + 2)}<button class="btn" data-a="aftersum">${DAILY ? t('menu') : G.day === 7 && !G.won ? t('cont') : t('toShop')}</button>${shareBtn}${DAILY ? '' : menuBtn}</div>`;
   } else if (st === 'shop') {
@@ -5845,7 +5917,7 @@ function uiScreen(force) {
   } else if (st === 'gameover') {
     const r = G.lastResult;
     h = `<div class="card glass"><h2>${t('gameover')}</h2><p>${t(DAILY ? 'goTxtDaily' : 'goTxt')}</p>${recHTML()}
-      ${rowk(t('reached'), G.day)}${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('happyC') + ' / ' + t('angryC'), r.happy + ' / ' + r.angry)}${rowk(t('total'), coinHTML(G.totalEarned))}<p style="font-size:13px">${bestLine()}</p>
+      ${rowk(t('reached'), G.day)}${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('happyC') + ' / ' + t('angryC'), r.happy + ' / ' + r.angry)}${rowk(t('total'), coinHTML(G.totalEarned))}${dayStatHTML()}<p style="font-size:13px">${bestLine()}</p>
       <button class="btn" data-a="retryshop">${DAILY ? t('retry') : t('retryShop')}</button>${shareBtn}${otherBtn}<button class="btn alt" data-a="menu">${t('menu')}</button></div>`;
   }
   scrEl.innerHTML = h; scrEl.style.display = 'flex';

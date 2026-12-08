@@ -44,6 +44,11 @@
 
 </details>
 
+## What's new in v2.3 (December 2026)
+
+- **Personal bests:** after each day the result card shows your best earnings for that day number, your highest refill combo and your perfect-coffee record, with a "New!" tag when you beat an earlier value; the Logbook adds lifetime stats (shifts finished, customers served). Stored only on your device (`arena.cay.stats`); the daily challenge and test runs do not touch it.
+- **Just-in-time tips:** the first time a dirty glass, a perfect-coffee chance, a gull or a ferry rush appears, a short tip is shown once (`arena.cay.tips`).
+
 ## What's new in v2.2 (December 2026)
 
 - **Save & gameplay fixes:** shop upgrades save immediately, Continue after day 7 preserves the victory screen, the Logbook keeps your best 5 shifts beyond 12 runs, right-click cleanly clears the queue without re-queuing what is under the cursor, and a full tray can now start an empty second semaver.
