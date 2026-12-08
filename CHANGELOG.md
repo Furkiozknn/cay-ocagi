@@ -1,5 +1,37 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Oynanış geliştirmeleri (denge, puanlama ve bulmaca/gün üretimi değişmedi)
+
+- **Kişisel rekorlar:** gün sonu kartında o gün numarası için en iyi kazancın, en yüksek kombon ve en çok kusursuz kahve sayın gösterilir; önceki bir değer geçilirse "Yeni!" rozeti çıkar. Defter'e toplam istatistikler (biten vardiya, servis edilen müşteri, rekorlar) eklendi. Kayıt anahtarı: `arena.cay.stats`; Günlük Meydan Okuma ve test çalıştırmaları bu kayda dokunmaz.
+- **Tam zamanında ipuçları:** kirli bardak, kusursuz kahve fırsatı, martı ve vapur akını ilk kez ortaya çıktığında kısa bir ipucu bir kez gösterilir. Kayıt anahtarı: `arena.cay.tips`. TR/EN metinler eklendi; Yenilikler penceresi güncellendi.
+
+## v2.2 · Aralık 2026
+
+Hata düzeltmeleri
+
+- **Sağ tık kuyruk temizliği:** sağ tık artık sırayı temizledikten sonra altındaki masa veya istasyonu yeniden sıraya eklemiyor.
+- **Kayıt güvenilirliği:** dükkândaki yükseltme alımları anında `arena.cay.save` içine kaydediliyor; 7. günü geçip özet ekranından çıkıldığında "Devam et" artık zafer ekranını atlamıyor; Defter en iyi 5 vardiyayı 12'den fazla oyun oynansa da kaybetmiyor.
+- **İkinci semaver:** tepsi doluyken 1. semaverde hazır çay olsa bile boş 2. semaver demlemeye başlatılabiliyor.
+- **Ses ve panel uyumu:** `M`/`X` kısayolları, üst çubuk ses düğmesi ve Ayarlar ana ses sürgüsü senkronize edildi; Ayarlar → Yenilikler → Geri artık Ayarlar'a geri dönüyor; başlıkta WebGL yokken `Space` oyunu başlatmıyor.
+- **Günlük mod ve portal uyumu:** Günlük Meydan Okuma kaybında dükkan yerine günlük moda uygun metin gösteriliyor; portal derlemelerinde çapraz oyun bağlantıları gizleniyor.
+- **Masa gösterimi:** tavlacı müdavim tazelemeleriyle masada 6'dan fazla bardak/tabak olduğunda 3D görünümde tümü çiziliyor.
+
+Dokunmatik, erişilebilirlik ve görsel netlik
+
+- **Tepside kazara silme koruması:** dokunmatik cihazlarda tepsi yuvasındaki `×` düğmesi her zaman görünür ve yalnızca `×` ile ürün bırakılır.
+- **Mobil düzen ve hedefler:** `<=360px` ekranlarda tepsi yuvaları ve üst eylem düğmeleri `>=44 px` dokunma tabanına çıkarıldı; yatay telefonlarda istasyon yüksekliği daraltıldı; üst çubuk iki satıra sarktığında bildirimler çubukla çakışmıyor; sayfa yakınlaştırma kilidi kaldırıldı.
+- **Renk-bağımsız göstergeler:** bayat çayda kesikli çerçeve + soğuk işareti (`❄`), son 1 saniyedeki kahvede `!` uyarısı ve acil masalarda `!` rozeti eklendi.
+- **Paylaşım kartı:** Open Graph ve Twitter kart görseli `docs/card-3d.jpg` olarak güncellendi.
+
+Performans ve bellek
+
+- Statik masa/tabure matrisleri yalnızca düzen veya yükseltme değiştiğinde GPU'ya yükleniyor; duraklatmada ve gizli sekmede 3D render yükü düşürüldü.
+- 3D model geçişlerinde (`loadAssets`/`applyAssets`) ve geçici birleştirme geometrilerinde `dispose()` temizliği tamamlandı; ışın dökümü (`pickAt`), masa balonu `.pr` öğeleri önbelleğe alındı ve tepsi nokta animasyon zamanlayıcıları çakışmayacak şekilde iptal ediliyor.
+
+Dokunulmayanlar: oyun dengesi, zorluk, kayıt anahtarları (`arena.cay.settings`, `arena.cay.save`, `arena.cay.best`, `arena.cay.book`, `cayocagi.regulars`), dosya yolları ve mevcut kayıtlarla uyumluluk.
+
 ## v2.1 · Kasım 2026
 
 Yeni özellikler
