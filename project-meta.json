@@ -17,7 +17,7 @@
     "Higgsfield (Tripo text-to-3D, GPT Image)",
     "glTF-Transform"
   ],
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT",
   "topics": [
     "browser-game",
@@ -62,7 +62,7 @@
   },
   "docs": {
     "readme": "README.md",
-    "changelog": null,
+    "changelog": "CHANGELOG.md",
     "version_history": null,
     "roadmap": null,
     "security": null,

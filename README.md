@@ -44,6 +44,12 @@
 
 </details>
 
+## What's new in v2.2 (December 2026)
+
+- **Save & gameplay fixes:** shop upgrades save immediately, Continue after day 7 preserves the victory screen, the Logbook keeps your best 5 shifts beyond 12 runs, right-click cleanly clears the queue without re-queuing what is under the cursor, and a full tray can now start an empty second semaver.
+- **Touch & accessibility:** on touch screens the tray `×` button stays visible and prevents accidental item drops, narrow-phone buttons and tray slots stay `>=44 px`, landscape dock height is tightened, toast/banner position adapts to a wrapping top bar, page zoom is unlocked, and stale tea / final-second coffee / urgent tables add colour-independent cues.
+- **Audio, portals & performance:** `M`/`X`, the mute button and the master slider stay in sync; Daily Challenge failure text no longer mentions the shop; portal builds hide cross-game links; paused/hidden GPU work and temporary 3D geometry/material leaks are reduced.
+
 ## What's new in v2.1 (November 2026)
 
 - **Logbook:** a new button on the title screen with eight achievements and your five best shifts, kept only on your device (`arena.cay.book`, no account).  
@@ -88,7 +94,7 @@
 |---|---|---|
 | Use a station (brew, collect, wash) | Click / tap station or button | `1`–`5` |
 | Serve or clear a table | Click / tap table or order bubble | |
-| Drop clean item from tray | Click / tap tray slot | |
+| Drop clean item from tray | Click tray slot / tap `×` on touch | |
 | Clear waiter's queue | Right-click | `Backspace` |
 | Pan / zoom | Drag / wheel or pinch | |
 | Speed 1x / 2x / 3x | Speed button | |
