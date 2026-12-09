@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## v2.4 · Aralık 2026
+
+Karşılaştırma turu (varsayılan oyun dengesi, puanlama ve gün üretimi değişmedi)
+
+- **Gün sonu dökümü:** gün özetinde ve "Vardiya bitti" kartında kayıp nedenleri (kızıp giden müşteri, taşan kahve, martının çaldığı simit, kaçan çay yenileme isteği, soğumuş çay servisi) yalnızca sıfırdan büyükse listelenir; en büyük nedene tek satırlık ipucu eklenir. Salt gösterim.
+- **Memnun serisi:** üst çubukta kesintisiz memnun müşteri sayısı (3'ten itibaren) küçük bir rozet olarak görünür, 5'in katlarında masada "Seri ×N" yazısı çıkar; kızıp giden müşteri seriyi sıfırlar. En uzun seri kişisel rekorlara (`arena.cay.stats` içinde yeni `streak` alanı) ve Defter istatistiklerine eklendi. Tavla kombosundan ayrı bir sayaçtır.
+- **Sakin mod:** Ayarlar'da varsayılan KAPALI seçenek (`arena.cay.settings` içinde `calm`); açıkken sonraki günlerden itibaren sipariş sabrı ×1.35. Sakin modda biten günler rekor, Defter ve başarımlara yazılmaz; Günlük Meydan Okuma'da etkisizdir. TR/EN metinler eklendi, Yenilikler penceresi güncellendi.
+
 ## v2.3 · Aralık 2026
 
 Oynanış geliştirmeleri (denge, puanlama ve bulmaca/gün üretimi değişmedi)

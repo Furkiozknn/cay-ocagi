@@ -1173,6 +1173,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   color: var(--cream-100);
   font-variant-numeric: tabular-nums;
 }
+.chip .runb { position: absolute; right: -4px; top: -8px; padding: 0 6px; min-width: 20px; text-align: center; border-radius: 10px; background: #f5d469; border: 1px solid #785d0d; color: #2a160d; font-size: 11px; font-weight: 900; line-height: 16px; pointer-events: none; }
+.chip .runb[hidden] { display: none; }
 .chip svg { width: 22px; height: 22px; flex: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
 .chip small { font-weight: 600; color: var(--brass-200); opacity: 0.85; font-size: 12px; }
 
@@ -2959,7 +2961,7 @@ const store = {
 };
 /* settings (arena.cay.settings), migrated once from the old cay_prefs / cay_best keys */
 const KEY = { settings: 'arena.cay.settings', save: 'arena.cay.save', best: 'arena.cay.best', book: 'arena.cay.book', stats: 'arena.cay.stats', tips: 'arena.cay.tips' };
-const VERSION = { n: '2.3', tr: 'Aralık 2026', en: 'December 2026' };   // shown on the title screen; the news panel lists what changed
+const VERSION = { n: '2.4', tr: 'Aralık 2026', en: 'December 2026' };   // shown on the title screen; the news panel lists what changed
 const SET = (() => {
   let s = store.get(KEY.settings, null);
   if (!s) {
@@ -2969,6 +2971,8 @@ const SET = (() => {
   }
   return Object.assign({ master: .8, music: .6, sfx: .8, lang: null, quality: 'high', muted: false, coached: false }, s); // coached: day-1 coach marks were shown
 })();
+const CALM_MUL = 1.35;   // Calm Mode (off by default): order patience x1.35; the day is not recorded
+const calmOn = () => !!SET.calm && !DAILY && !FLAG.nosave;
 function saveSettings() { store.set(KEY.settings, SET); }
 const FLAG = {
   auto: Q.has('auto'), debug: Q.has('debug'), low: Q.has('low') || SET.quality === 'low',
@@ -3126,6 +3130,12 @@ const TXT = {
     n3h: 'Ses ve görsel netlik', n3: 'M/X tuşları, ses düğmesi ve ana ses sürgüsü senkronize; bayat çay, son 1 sn kahve ve acil masalar renkten bağımsız işaretler taşır.',
     n5h: 'Kişisel rekorlar', n5: 'Gün sonunda o günün en iyi kazancın, en yüksek kombon ve kusursuz kahve rekorun görünür; Defter toplam istatistikleri tutar.',
     n6h: 'Tam zamanında ipuçları', n6: 'Kirli bardak, kusursuz kahve, martı ve vapur akını ilk kez geldiğinde kısa bir ipucu çıkar (bir kez).',
+    runT: 'Kesintisiz memnun servis serisi', runTxt: 'Seri', statStreak: 'En uzun memnun serisi',
+    whyH: 'Bu gün neler ters gitti?', whyAngry: 'Kızıp giden müşteri', whySpill: 'Taşan kahve', whyStolen: 'Martının çaldığı simit', whyRefill: 'Kaçan çay yenileme isteği', whyStale: 'Soğumuş çay servisi', whyNone: 'Hiç kayıp yok, temiz gün!',
+    whyHint_angry: 'İpucu: sabır halkası kızarmadan önce o masaya git; tepsiyi önce dolu masalara dağıt.', whyHint_spill: 'İpucu: kahve hazır olunca pencere kısa; ocağa göz kulak ol.', whyHint_stolen: 'İpucu: martı konunca simitleri bırakma, hemen kovala.', whyHint_refill: 'İpucu: tavlacılar belirli aralıkla çay ister; tepside hazır çay bulundur.', whyHint_stale: 'İpucu: çay bekledikçe soğur; servise yakın demle.',
+    calmT: 'Sakin mod', calmNote: 'Sipariş sabrı %35 uzar. Sonraki günden itibaren geçerli; Günlük Meydan Okuma\'da kapalıdır, sakin modda biten günler rekor, Defter ve başarımlara yazılmaz.', calmBadge: 'Sakin mod: bu gün rekorlara yazılmadı.',
+    n7h: 'Gün sonu dökümü ve memnun serisi', n7: 'Gün sonunda kayıpların nedeni (taşan kahve, çalınan simit, kaçan istek...) ve en uzun memnun serin gösterilir; üst çubukta seri sayacı çıkar.',
+    n8h: 'Sakin mod', n8: 'Ayarlar\'dan açılan isteğe bağlı mod: sipariş sabrı uzar. Rekorlara yazılmaz.',
     statH: 'Kişisel rekorlar', statDay: 'Bu günün en iyisi', statCombo: 'En yüksek kombo', statPerf: 'Kusursuz kahve (gün)', statNew: 'Yeni!',
     bookStats: 'İstatistikler', statDays: 'Biten vardiya', statServed: 'Servis edilen müşteri',
     tip_dirty: 'Kirli bardaklar masada kalır: masaya tıkla, topla, sonra lavaboya (5) götür.',
@@ -3202,6 +3212,12 @@ const TXT = {
     n3h: 'Audio & visual clarity', n3: 'M/X hotkeys, mute button and master volume stay in sync; stale tea, final-second coffee and urgent tables add colour-independent cues.',
     n5h: 'Personal bests', n5: "At the end of a day you see your best earnings for that day, your highest combo and your perfect-coffee record; the Logbook keeps lifetime stats.",
     n6h: 'Just-in-time tips', n6: 'A short tip appears the first time a dirty glass, a perfect coffee, a gull or the ferry rush shows up (once only).',
+    runT: 'Unbroken streak of happy customers', runTxt: 'Run', statStreak: 'Longest happy run',
+    whyH: 'What went wrong today?', whyAngry: 'Customers who left angry', whySpill: 'Coffee boiled over', whyStolen: 'Simit stolen by the gull', whyRefill: 'Missed tea refill requests', whyStale: 'Cold tea served', whyNone: 'No losses at all, a clean day!',
+    whyHint_angry: 'Tip: reach a table before its patience ring runs out; deliver to waiting tables first.', whyHint_spill: 'Tip: the coffee window is short once it is ready; keep an eye on the pot.', whyHint_stolen: 'Tip: when a gull lands, do not leave simit out; shoo it at once.', whyHint_refill: 'Tip: regulars ask for tea at a steady rhythm; keep a ready tea on the tray.', whyHint_stale: 'Tip: tea goes cold as it waits; brew close to serving time.',
+    calmT: 'Calm mode', calmNote: 'Order patience is 35% longer. Applies from the next day; off in the Daily Challenge, and days finished in calm mode are not written to records, the Notebook or awards.', calmBadge: 'Calm mode: this day was not recorded.',
+    n7h: 'End-of-day breakdown and happy run', n7: 'The day summary now shows why you lost money (boiled-over coffee, stolen simit, missed requests...) and your longest happy run; a run counter appears in the top bar.',
+    n8h: 'Calm mode', n8: 'An optional mode in Settings: order patience is longer. Not recorded.',
     statH: 'Personal bests', statDay: "This day's best", statCombo: 'Best combo', statPerf: 'Perfect coffees (day)', statNew: 'New!',
     bookStats: 'Statistics', statDays: 'Shifts finished', statServed: 'Customers served',
     tip_dirty: 'Dirty glasses stay on the table: click the table to collect them, then take them to the sink (5).',
@@ -3453,6 +3469,7 @@ function resetWorldForDay() {
   G.clock = 0; G.dayCoins = 0; G.dayTips = 0; G.happy = 0; G.angry = 0; G.served = 0; G.missed = 0;
   G.spawnT = 2.2; G.spawnCount = 0; G.walkby = 0; G.lastCall = false;
   G.rushQ = []; G.rushSoon = false; G.rushDay = 0; G.refill = { asked: 0, done: 0, missed: 0 }; G.combo = 0; G.comboMax = 0; G.dayStat = null; G.perfects = 0; G.gull = { landed: 0, shooed: 0, stolen: 0 };
+  G.spills = 0; G.staleN = 0; G.streak = 0; G.streakMax = 0; G.dayCalm = calmOn();
   G.regDay = { seen: [], log: [] };
   thief.state = 'none'; thief.tb = -1; thief.next = 1e9;
 }
@@ -3505,7 +3522,7 @@ function endDay() {
   for (const p of G.parties) if (p.state === 'eat') payParty(p);
   const stars = ratingStars(); G.stars = stars;
   const rec = { day: G.day, coins: G.dayCoins, target: G.target, tips: G.dayTips, happy: G.happy, angry: G.angry, stars, passed: stars > 0, served: G.served, spawned: G.spawnCount, blocked: G.walkby | 0,
-    rushes: G.rushDay, refills: { ...G.refill }, gulls: { ...G.gull }, perfects: G.perfects, regulars: G.regDay.log.map(e => ({ ...e })) };
+    rushes: G.rushDay, refills: { ...G.refill }, gulls: { ...G.gull }, perfects: G.perfects, spills: G.spills | 0, staleN: G.staleN | 0, streakMax: G.streakMax | 0, calm: !!G.dayCalm, regulars: G.regDay.log.map(e => ({ ...e })) };
   G.log.push(rec);
   G.lastResult = rec;
   for (const p of G.parties) for (const pe of p.persons) freePerson(pe);
@@ -3513,16 +3530,16 @@ function endDay() {
   const best = store.get(KEY.best, { day: 0, total: 0 });
   const reached = rec.passed ? G.day : G.day - 1;
   // no record for a run that earned nothing or started on a later day (?day)
-  G.newRecord = !DAILY && reached > 0 && G.totalEarned > 0 && FLAG.day <= 1 && (reached > best.day || (reached === best.day && G.totalEarned > best.total));
+  G.newRecord = !DAILY && !G.dayCalm && reached > 0 && G.totalEarned > 0 && FLAG.day <= 1 && (reached > best.day || (reached === best.day && G.totalEarned > best.total));
   // lifetime coins for the cosmetic rank live in the same record (field `life`); test runs do not write it
   const lifeBefore = (best.life || 0) + (FLAG.nosave ? G.totalEarned - G.dayCoins : 0);
   G.life = lifeBefore + G.dayCoins; G.rank = rankOf(G.life); G.rankUp = G.rank > rankOf(lifeBefore);
   if (!FLAG.nosave) store.set(KEY.best, Object.assign({}, best, G.newRecord ? { day: reached, total: G.totalEarned } : {}, { life: (best.life || 0) + G.dayCoins }));
   if (rec.passed) { G.state = 'summary'; sfxFanfare(); } else { G.state = 'gameover'; sfxLose(); }
   if (DAILY && rec.passed) DAILY.rec = DAILY.d.complete(rec.coins);
-  bookDay(rec);
+  if (!G.dayCalm) bookDay(rec);   // Calm Mode days never reach the Notebook, the personal bests or the awards
   dayStats(rec);
-  if (window.Arena && rec.passed) {
+  if (window.Arena && rec.passed && !G.dayCalm) {
     Arena.award('cay-ocagi:first-day', t('awFirst'));
     if (stars >= 3) Arena.award('cay-ocagi:three-stars', t('awThree'));
     if (G.day === 7 && !DAILY) Arena.award('cay-ocagi:week', t('awWeek'));
@@ -3543,25 +3560,35 @@ function endDay() {
    end of a day: nothing here touches the simulation, and test runs / the daily challenge neither read nor write it. */
 function dayStats(rec) {
   G.dayStat = null;
-  if (FLAG.nosave || DAILY) return;
+  if (FLAG.nosave || DAILY || G.dayCalm) return;
   const raw = store.get(KEY.stats, null);
   const st = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   const days = st.day && typeof st.day === 'object' && !Array.isArray(st.day) ? { ...st.day } : {};
   const t0 = st.tot && typeof st.tot === 'object' && !Array.isArray(st.tot) ? st.tot : {};
   const num = v => (typeof v === 'number' && Number.isFinite(v) && v > 0) ? v : 0;
   const dk = String(Math.min(G.day, 40)), cm = G.comboMax | 0;
-  const prevDay = num(days[dk]), prevCombo = num(st.combo), prevPerf = num(st.perf);
+  const prevDay = num(days[dk]), prevCombo = num(st.combo), prevPerf = num(st.perf), prevStreak = num(st.streak), sm = G.streakMax | 0;
   G.dayStat = { best: Math.max(prevDay, rec.coins), coinsNew: prevDay > 0 && rec.coins > prevDay, combo: Math.max(prevCombo, cm), comboNew: prevCombo > 0 && cm > prevCombo,
-    perf: Math.max(prevPerf, rec.perfects), perfNew: prevPerf > 0 && rec.perfects > prevPerf };
+    perf: Math.max(prevPerf, rec.perfects), perfNew: prevPerf > 0 && rec.perfects > prevPerf, streak: Math.max(prevStreak, sm), streakNew: prevStreak > 0 && sm > prevStreak };
   days[dk] = G.dayStat.best;
-  store.set(KEY.stats, { day: days, combo: G.dayStat.combo, perf: G.dayStat.perf, tot: { days: num(t0.days) + 1, served: num(t0.served) + rec.served, coins: num(t0.coins) + rec.coins } });
+  store.set(KEY.stats, { day: days, combo: G.dayStat.combo, perf: G.dayStat.perf, streak: G.dayStat.streak, tot: { days: num(t0.days) + 1, served: num(t0.served) + rec.served, coins: num(t0.coins) + rec.coins } });
 }
 /* the lines under the day result: this day's best, the best refill combo and the best perfect-coffee count */
+/* "what went wrong today": display-only lines built from counters the day already keeps; a line shows only when it is above 0 */
+function dayLossHTML(r) {
+  if (!r) return '';
+  const items = [['angry', r.angry | 0], ['spill', r.spills | 0], ['stolen', r.gulls ? r.gulls.stolen | 0 : 0], ['refill', r.refills ? r.refills.missed | 0 : 0], ['stale', r.staleN | 0]];
+  const rows = items.filter(x => x[1] > 0), top = rows.slice().sort((a, b) => b[1] - a[1])[0];
+  const names = { angry: 'whyAngry', spill: 'whySpill', stolen: 'whyStolen', refill: 'whyRefill', stale: 'whyStale' };
+  const calm = r.calm ? `<p style="margin:6px 0 2px;font-size:12px;font-weight:700">${t('calmBadge')}</p>` : '';
+  return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('whyH')}</p>` +
+    (rows.length ? rows.map(x => rowk(t(names[x[0]]), x[1])).join('') + `<p style="margin:4px 0;font-size:12px">${t('whyHint_' + top[0])}</p>` : `<p style="margin:2px 0;font-size:13px">${t('whyNone')}</p>`) + calm;
+}
 function dayStatHTML() {
   const s = G.dayStat; if (!s) return '';
   const nw = f => f ? ` <b class="rec" style="margin:0 0 0 6px;padding:0 8px;font-size:12px">${t('statNew')}</b>` : '';
   return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('statH')}</p>
-    ${rowk(t('statDay'), coinHTML(s.best) + nw(s.coinsNew))}${rowk(t('statCombo'), '×' + s.combo + nw(s.comboNew))}${rowk(t('statPerf'), s.perf + nw(s.perfNew))}`;
+    ${rowk(t('statDay'), coinHTML(s.best) + nw(s.coinsNew))}${rowk(t('statCombo'), '×' + s.combo + nw(s.comboNew))}${rowk(t('statPerf'), s.perf + nw(s.perfNew))}${s.streak > 0 ? rowk(t('statStreak'), s.streak + nw(s.streakNew)) : ''}`;
 }
 /* saved run (arena.cay.save): written at the start of each day and at each shop visit; Continue resumes there */
 function saveGame(resume, over = {}) {
@@ -3684,7 +3711,7 @@ function spawnParty(forceType, forceReg) {
     for (let i = 0; i < n; i++) order.push({ item: pickItem(cfg.menu), done: false });
   }
   const dm = Math.max(0.78, 1 - 0.03 * (G.day - 1));
-  const maxP = cc.patience * stoolMul() * dm;
+  const maxP = cc.patience * stoolMul() * dm * (G.dayCalm ? CALM_MUL : 1);
   const party = { id: ++G.spawnCount, type, tb: tb.i, persons: [], order, state: 'enter', timer: 0, patience: maxP, maxP, finalFrac: 1, cc, sig: '' };
   if (reg) {
     const rs = REGS[reg.id];
@@ -3746,6 +3773,8 @@ function payParty(p) {
   const tb = G.tables[p.tb];
   addCoins(base + tip, tb.x, tb.z, tip);
   G.happy++; G.served += p.persons.length;
+  G.streak++; if (G.streak > G.streakMax) G.streakMax = G.streak;   // display-only run of satisfied parties (the tavla combo is separate)
+  if (G.streak >= 5 && G.streak % 5 === 0) floatText(tb.x, 3.5, tb.z, `${t('runTxt')} ×${G.streak}`);
 }
 /* regulars pay when served, then sit and play tavla: every TAVLA.gap seconds they ask for a tea refill */
 function startTavla(p) {
@@ -3770,7 +3799,7 @@ function partiesUpdate(dt) {
     } else if (p.state === 'wait') {
       p.patience -= dt;
       if (p.patience <= 0) {
-        G.angry += 1; G.missed += p.persons.length; toast(t('toastAngry'), 'bad'); sfxGrumble();
+        G.angry += 1; G.streak = 0; G.missed += p.persons.length; toast(t('toastAngry'), 'bad'); sfxGrumble();
         const tb = G.tables[p.tb]; burst('anger', tb.x, 1.6, tb.z, 10);
         if (p.reg) regMissed(p);
         finishLeave(p, true);
@@ -3822,7 +3851,7 @@ function stationsUpdate(dt) {
   if (o.st === 'baking') { o.t += dt; if (o.t >= ovenTime()) { o.st = 'ready'; o.t = 0; o.n = OVEN_N; sfxPing(); toast(t('toastSimitReady'), 'good'); } }
   S.pots.forEach(p => {
     if (p.st === 'cook') { p.t += dt; if (p.t >= COOK_T) { p.st = 'ready'; p.t = 0; sfxPing(); toast(t('toastCoffeeReady'), 'good'); tipOnce('perfect'); } }
-    else if (p.st === 'ready') { p.t += dt; if (p.t >= COOK_WIN) { p.st = 'spilled'; p.t = 0; sfxHiss(); toast(t('toastSpill'), 'bad'); const q = FIT.pots[S.pots.indexOf(p)]; burst('steam', q[0], q[1] + FIT.potSteamDY, q[2], 10); } }
+    else if (p.st === 'ready') { p.t += dt; if (p.t >= COOK_WIN) { p.st = 'spilled'; p.t = 0; G.spills++; sfxHiss(); toast(t('toastSpill'), 'bad'); const q = FIT.pots[S.pots.indexOf(p)]; burst('steam', q[0], q[1] + FIT.potSteamDY, q[2], 10); } }
   });
 }
 function doStation(id) {
@@ -3889,7 +3918,7 @@ function doTable(i) {
     for (const k of cand) {
       const it = w.tray[k], o = orders.find(o => !o.done && o.item === it); if (!o) continue;
       const m = w.meta[k]; o.done = true; used.push(k); did = true;
-      if (it === 'tea' && teaFresh(m.age) <= 0) { o.stale = true; stale = true; }
+      if (it === 'tea' && teaFresh(m.age) <= 0) { o.stale = true; stale = true; G.staleN++; }
       if (it === 'coffee' && m.perfect) o.perfect = true;
       slotFor(tb, it, o.stale);
       if (!refill) p.patience = Math.min(p.maxP, p.patience + p.maxP * 0.08);
@@ -5314,7 +5343,7 @@ function bookDay(rec) {   // called once per finished day: unlocks achievements 
 function bookStatsHTML() {
   if (FLAG.nosave) return '';
   const s = store.get(KEY.stats, null); if (!s || typeof s !== 'object' || !s.tot || typeof s.tot !== 'object' || !(Number.isFinite(s.tot.days) && s.tot.days > 0)) return '';
-  return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('bookStats')}</p>${rowk(t('statDays'), s.tot.days | 0)}${rowk(t('statServed'), s.tot.served | 0)}${rowk(t('statCombo'), '×' + (s.combo | 0))}${rowk(t('statPerf'), s.perf | 0)}`;
+  return `<p style="margin:6px 0 2px;font-size:13px;font-weight:800">${t('bookStats')}</p>${rowk(t('statDays'), s.tot.days | 0)}${rowk(t('statServed'), s.tot.served | 0)}${rowk(t('statCombo'), '×' + (s.combo | 0))}${rowk(t('statPerf'), s.perf | 0)}${s.streak > 0 ? rowk(t('statStreak'), s.streak | 0) : ''}`;
 }
 function bookHTML() {
   const top = BOOK.runs.filter(r => r.day > 0).slice().sort((a, b) => b.day - a.day || b.total - a.total).slice(0, 5), got = ACH.filter(a => BOOK.ach[a.id]).length;
@@ -5329,7 +5358,7 @@ function bookHTML() {
 }
 function newsHTML() {
   return `<div class="card glass" style="width:min(480px,100%)"><h2>${t('newsH', VERSION.n)}</h2><p style="font-size:13px">${VERSION[G.lang === 'en' ? 'en' : 'tr']}</p>
-    <div class="reglist">${[5, 6, 1, 2].map(i => `<div class="regrow"><div class="tx"><b>${t('n' + i + 'h')}</b><small>${t('n' + i)}</small></div></div>`).join('')}</div>
+    <div class="reglist">${[7, 8, 5, 6].map(i => `<div class="regrow"><div class="tx"><b>${t('n' + i + 'h')}</b><small>${t('n' + i)}</small></div></div>`).join('')}</div>
     <button class="btn" data-a="back">${t('back')}</button></div>`;
 }
 function achChips() { return (G.newAch || []).map(id => `<p style="margin:4px 0;font-weight:900;color:var(--amber)">${t('achNew')}: ${t('a_' + id)}</p>`).join(''); }
@@ -5514,7 +5543,7 @@ function uiStatic() {
     <div class="chip" id="t-day"></div>
     <div class="chip" title="${t('today')}"><div class="bar clock" id="t-clkbar"><i id="t-clk"></i></div><b id="t-time">3:00</b></div>
     <div class="chip cc" id="t-coinchip" title="${t('target')}">${ICON.coin}<b id="t-coins">0</b><small>/ <span id="t-target">0</span></small><div class="bar"><i id="t-cbar"></i></div></div>
-    <div class="chip cc" title="${t('happyC')}">${ICON.happy}<b id="t-happy">0</b></div>
+    <div class="chip cc" title="${t('happyC')}" style="position:relative">${ICON.happy}<b id="t-happy">0</b><span class="runb" id="t-run" title="${t('runT')}" hidden></span></div>
     <div class="chip cc" title="${t('angryC')}">${ICON.angry}<b id="t-angry">0</b></div>
     <div class="sp"></div>
     <div class="btns">
@@ -5596,6 +5625,7 @@ function uiFrame(dt, force) {
   setTxt('t-coins', String(G.dayCoins)); setTxt('t-target', String(G.target));
   setW('t-cbar', clamp(G.dayCoins / Math.max(1, G.target), 0, 1) * 100);
   setTxt('t-happy', String(G.happy)); setTxt('t-angry', String(G.angry));
+  { const rb = document.getElementById('t-run'), on = G.streak >= 3; if (rb) { if (rb.hidden === on) rb.hidden = !on; setTxt('t-run', on ? '×' + G.streak : ''); } }
   { const v = G.speed + '×'; if (C_cache.get('sp') !== v) { C_cache.set('sp', v); UI.sp.textContent = v; UI.sp.classList.toggle('on', G.speed > 1); } }
   { const v = G.paused ? 1 : 0; if (C_cache.get('pb') !== v) { C_cache.set('pb', v); UI.pb.innerHTML = G.paused ? ICON.play : ICON.pause; UI.pb.classList.toggle('on', !!G.paused); } }
   setVis(dockEl, 'v-dock', play ? 'flex' : 'none');
@@ -5842,6 +5872,7 @@ function settingsHTML() {
     ${slider('master')}${slider('music')}${slider('sfx')}
     <div class="row"><span>${t('language')}</span>${seg('lang', [['tr', 'Türkçe'], ['en', 'English']], G.lang)}</div>
     <div class="row"><span>${t('quality')}</span>${seg('quality', [['low', t('qLow')], ['high', t('qHigh')]], low ? 'low' : 'high')}</div><small>${t('qNote')}</small>
+    <div class="row"><span>${t('calmT')}</span>${seg('calm', [['1', t('on')], ['0', t('off')]], SET.calm ? '1' : '0')}</div><small>${t('calmNote')}</small>
     <div class="row"><span>${t('news')} · v${VERSION.n}</span><div class="seg"><button data-a="news">${t('news')}</button></div></div>
     ${window.Arena ? `<div class="row"><span>${t('a11y')}</span><div class="seg"><button data-a="a11y">${t('a11yOpen')}</button></div></div>` : ''}
     ${document.fullscreenEnabled ? `<div class="row"><span>${t('fullscreen')}</span>${seg('fs', [['1', t('on')], ['0', t('off')]], fs ? '1' : '0')}</div>` : ''}
@@ -5897,7 +5928,7 @@ function uiScreen(force) {
   } else if (st === 'summary') {
     const r = G.lastResult;
     h = `<div class="card glass"><h2>${t('dayDone')}</h2><div class="sumrow">${kitHTML()}${starsHTML(r.stars, true)}</div><p style="font-weight:900;color:var(--amber)">${[, t('stars1'), t('stars2'), t('stars3')][r.stars]}</p>${recHTML()}${achChips()}
-      ${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('tips'), coinHTML(r.tips))}${rowk(t('happyC'), r.happy)}${rowk(t('angryC'), r.angry)}${dayStatHTML()}
+      ${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('tips'), coinHTML(r.tips))}${rowk(t('happyC'), r.happy)}${rowk(t('angryC'), r.angry)}${dayLossHTML(r)}${dayStatHTML()}
       ${DAILY && DAILY.rec ? `<p style="font-weight:800">${t('daily')} · ${t('dailyLine', DAILY.rec.streak, DAILY.rec.best)}</p>` : ''}
       ${regTodayHTML(r.regulars)}${rankHTML()}${factHTML(G.day + 2)}<button class="btn" data-a="aftersum">${DAILY ? t('menu') : G.day === 7 && !G.won ? t('cont') : t('toShop')}</button>${shareBtn}${DAILY ? '' : menuBtn}</div>`;
   } else if (st === 'shop') {
@@ -5917,7 +5948,7 @@ function uiScreen(force) {
   } else if (st === 'gameover') {
     const r = G.lastResult;
     h = `<div class="card glass"><h2>${t('gameover')}</h2><p>${t(DAILY ? 'goTxtDaily' : 'goTxt')}</p>${recHTML()}
-      ${rowk(t('reached'), G.day)}${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('happyC') + ' / ' + t('angryC'), r.happy + ' / ' + r.angry)}${rowk(t('total'), coinHTML(G.totalEarned))}${dayStatHTML()}<p style="font-size:13px">${bestLine()}</p>
+      ${rowk(t('reached'), G.day)}${rowk(t('earned'), coinHTML(r.coins) + ' / ' + r.target)}${rowk(t('happyC') + ' / ' + t('angryC'), r.happy + ' / ' + r.angry)}${rowk(t('total'), coinHTML(G.totalEarned))}${dayLossHTML(r)}${dayStatHTML()}<p style="font-size:13px">${bestLine()}</p>
       <button class="btn" data-a="retryshop">${DAILY ? t('retry') : t('retryShop')}</button>${shareBtn}${otherBtn}<button class="btn alt" data-a="menu">${t('menu')}</button></div>`;
   }
   scrEl.innerHTML = h; scrEl.style.display = 'flex';
@@ -5978,6 +6009,7 @@ const actions = {
     const k = el.dataset.k, v = el.dataset.v;
     if (k === 'lang') { G.panel = 'settings'; langSet(v); }
     else if (k === 'fs') toggleFullscreen();
+    else if (k === 'calm') { SET.calm = v === '1'; saveSettings(); uiScreen(true); toast(t('calmT') + ': ' + (SET.calm ? t('on') : t('off'))); }   // applies from the next day
     else if (k === 'quality' && (v === 'low') !== FLAG.low) {
       SET.quality = v; saveSettings();
       // High has to drop a ?low flag from the URL, or the reload would come back in low quality
