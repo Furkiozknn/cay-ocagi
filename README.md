@@ -44,6 +44,12 @@
 
 </details>
 
+## What's new in v2.4 (December 2026)
+
+- **End-of-day breakdown:** the day result lists why you lost money (angry customers, boiled-over coffee, simit stolen by the gull, missed regular refills, cold tea served) with one tip for the biggest cause; lines appear only when above zero.
+- **Happy run:** a small counter in the top bar shows consecutive customers who left happy (from 3); your longest run is a personal best (`arena.cay.stats`, new `streak` field).
+- **Calm mode:** optional switch in Settings (`arena.cay.settings`, field `calm`, off by default) that makes order patience 35% longer from the next day. Days finished in calm mode are not written to records, the Logbook or awards; off in the Daily Challenge.
+
 ## What's new in v2.3 (December 2026)
 
 - **Personal bests:** after each day the result card shows your best earnings for that day number, your highest refill combo and your perfect-coffee record, with a "New!" tag when you beat an earlier value; the Logbook adds lifetime stats (shifts finished, customers served). Stored only on your device (`arena.cay.stats`); the daily challenge and test runs do not touch it.
